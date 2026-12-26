@@ -4,7 +4,7 @@
 
 import { action } from "./_generated/server";
 import { v } from "convex/values";
-import { api } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import { Resend } from "resend";
 
 export const sendLeadEmail = action({
@@ -39,7 +39,7 @@ export const sendLeadEmail = action({
 
       // Busca os dados do lead no banco
       console.log("[sendLeadEmail] Buscando dados do lead:", leadId);
-      const lead = await ctx.runQuery(api.leads.getLead, { leadId: leadId });
+      const lead = await ctx.runQuery(internal.leads.getLead, { leadId: leadId });
       
       if (!lead) {
         console.error("[sendLeadEmail] ERRO - Lead não encontrado para ID:", leadId);
@@ -55,7 +55,7 @@ export const sendLeadEmail = action({
       const leadStatus = isWarmLead ? "morno" : "completo";
 
       // Atualiza o status do lead no banco de dados
-      await ctx.runMutation(api.leads.updateLeadStatus, { leadId, status: leadStatus });
+      await ctx.runMutation(internal.leads.updateLeadStatus, { leadId, status: leadStatus });
       console.log(`[sendLeadEmail] Status do lead ${leadId} atualizado para '${leadStatus}'`);
 
       let dadosEmpresa = null;
